@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background: #111827 !important;
+  color: #f8fafc !important;
+}
+
+html.dark [class~="bg-[#fffdf9]"],
+html.dark [class~="bg-white"] {
+  background-color: #1f2937 !important;
+}
+
+html.dark [class~="bg-[#fff8f3]"],
+html.dark [class~="bg-orange-50"] {
+  background-color: #293241 !important;
+}
+
+html.dark [class~="text-[#293241]"],
+html.dark [class~="text-[#56616f]"],
+html.dark [class~="text-[#687382]"],
+html.dark [class~="text-gray-500"] {
+  color: #e2e8f0 !important;
+}
+
+html.dark [class~="border-stone-200"],
+html.dark [class~="border-stone-200/80"],
+html.dark [class~="border-stone-100"],
+html.dark [class~="border-stone-300"] {
+  border-color: #475569 !important;
+}
