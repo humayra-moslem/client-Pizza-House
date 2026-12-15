@@ -26,6 +26,7 @@ function SignInInner() {
 
   const rawCallback = params.get("callbackUrl") || "";
   const safeCallback = rawCallback.startsWith("/") && !rawCallback.startsWith("//") ? rawCallback : "/dashboard";
+  const getFrontendCallbackUrl = () => new URL(safeCallback, window.location.origin).toString();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -36,7 +37,7 @@ function SignInInner() {
       const result = await signIn.email({
         email: formData.get("email") as string,
         password: formData.get("password") as string,
-        callbackURL: safeCallback,
+        callbackURL: getFrontendCallbackUrl(),
       });
       if (result.error) {
         setError(result.error.message || "Invalid credentials");
@@ -55,7 +56,7 @@ function SignInInner() {
     setError("");
     setGoogleLoading(true);
     try {
-      await signIn.social({ provider: "google", callbackURL: safeCallback });
+      await signIn.social({ provider: "google", callbackURL: getFrontendCallbackUrl() });
     } catch {
       setError("Could not start Google sign-in. Please try again.");
       setGoogleLoading(false);
