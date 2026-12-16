@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/auth/:path*",
+      "destination": "https://pizza-house-server.vercel.app/api/auth/:path*"
+    }
+  ]
+}
