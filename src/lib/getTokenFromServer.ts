@@ -8,7 +8,7 @@ export const getTokenFromServer = async () => {
     const cookie = h.get("cookie") || "";
     if (!cookie) return undefined;
     const base = (
-      process.env.NEXT_PUBLIC_SERVER_BASE_URL || "http://localhost:5000"
+      process.env.NEXT_PUBLIC_SERVER_BASE_URL || "https://pizza-house-server.vercel.app"
     ).replace(/\/$/, "");
     const res = await fetch(`${base}/api/auth/token`, {
       headers: { cookie },

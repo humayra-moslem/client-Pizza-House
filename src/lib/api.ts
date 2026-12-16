@@ -1,5 +1,5 @@
 const base = (
-  process.env.NEXT_PUBLIC_SERVER_BASE_URL || "http://localhost:5000"
+  process.env.NEXT_PUBLIC_SERVER_BASE_URL || "https://pizza-house-server.vercel.app"
 ).replace(/\/$/, "");
 
 export class ApiError extends Error {
