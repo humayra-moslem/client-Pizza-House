@@ -7,6 +7,10 @@ const serverUrl =
 
 export const authClient = createAuthClient({
   baseURL: serverUrl.replace(/\/$/, ""),
+
+  fetchOptions: {
+    credentials: "include",
+  },
   plugins: [
     jwtClient(),
     inferAdditionalFields<{
